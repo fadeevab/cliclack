@@ -95,6 +95,15 @@ Starting from `cliclack = "0.5.0"`, the input prompt supports autocompletion.
   <img alt="CliClack Autocompletion" src="https://github.com/fadeevab/cliclack/raw/main/media/cliclack-autocomplete.gif" width="350">
 </div>
 
+### Feature flags
+
+`unicode-linebreak` is enabled by default and assists with line breaks inside
+non-space-delimited scripts such as Chinese, Japanese, and Thai.
+
+If you do not need linguistic line breaking and want to keep the dependency tree
+small, disable default features. Text still wraps at display-width boundaries
+without it, but not at linguistic line-break opportunities.
+
 ### See more
 
 - [Documentation](https://docs.rs/cliclack)
