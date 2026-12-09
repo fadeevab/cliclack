@@ -1,6 +1,6 @@
 [package]
 name = "cliclack"
-version = "0.5.7"
+version = "0.5.8"
 
 authors = ["Alexander Fadeev <fadeevab.com@gmail.com>"]
 categories = ["command-line-interface"]
@@ -18,12 +18,18 @@ exclude = [
     "media/**",
 ]
 
+[features]
+default = ["unicode-linebreak"]
+unicode-linebreak = ["textwrap/unicode-linebreak"]
+
 [dependencies]
 console = "0.16"
 indicatif = "0.18"
 once_cell = "1.21"
 strsim = "0.11"
-textwrap = "0.16"
+# `smawk` enables `std` on textwrap 0.16.3+.
+# Older 0.16 versions have no `std` feature.
+textwrap = { version = "0.16", default-features = false, features = ["smawk", "unicode-width"] }
 zeroize = { version = "1.8", features = ["derive"] }
 
 [dev-dependencies]
