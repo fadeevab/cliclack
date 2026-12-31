@@ -44,7 +44,7 @@ impl Autocomplete {
                 return None;
             }
             // Move the cursor up in a circular manner.
-            Key::ArrowUp => self.cursor = Some(cursor.saturating_sub(1) % len),
+            Key::ArrowUp => self.cursor = Some((cursor + len - 1) % len),
             // Move the cursor down in a circular manner.
             Key::ArrowDown => self.cursor = Some((cursor + 1) % len),
             // Submit the currently highlighted suggestion if cursor is set.
@@ -90,5 +90,31 @@ impl Autocomplete {
         });
 
         empty_line.chain(items).collect()
+    }
+}
+
+#[cfg(test)]
+mod test {
+    use super::*;
+
+    #[test]
+    fn arrow_up_wraps_to_last_suggestion() {
+        let mut autocomplete = Autocomplete::new(vec![
+            "alpha".to_string(),
+            "beta".to_string(),
+            "gamma".to_string(),
+        ]);
+
+        // The first key press populates the suggestions, the second selects
+        // the first one, and moving up from there should wrap to the last.
+        assert!(autocomplete.on(&Key::Char('a'), "").is_none());
+        assert!(autocomplete.on(&Key::ArrowUp, "").is_none());
+        assert_eq!(autocomplete.cursor, Some(0));
+        assert!(autocomplete.on(&Key::ArrowUp, "").is_none());
+        assert_eq!(autocomplete.cursor, Some(2));
+        assert!(matches!(
+            autocomplete.on(&Key::Enter, ""),
+            Some(State::Submit(value)) if value == "gamma"
+        ));
     }
 }
